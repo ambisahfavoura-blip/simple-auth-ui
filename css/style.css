@@ -1,0 +1,72 @@
+/* Registration form styles - responsive and accessible */
+:root{
+  --bg:#f5f7fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --danger:#dc2626;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Segoe UI, Roboto, Arial, sans-serif;
+  background:var(--bg);
+  color:#111827;
+  -webkit-font-smoothing:antialiased;
+}
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+}
+.form-card{
+  width:100%;
+  max-width:520px;
+  background:var(--card);
+  padding:2rem;
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(15,23,42,0.08);
+}
+.form-card h1{
+  margin:0 0 1rem 0;
+  font-size:1.5rem;
+}
+.field{margin-bottom:1rem}
+.field label{display:block;margin-bottom:.4rem;font-size:.95rem}
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="tel"]{
+  width:100%;
+  padding:.65rem .75rem;
+  border:1px solid #e6e9ef;
+  border-radius:8px;
+  font-size:1rem;
+}
+.two-up{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.checkbox{display:flex;align-items:center;gap:.5rem}
+.checkbox label{margin:0}
+.primary{
+  display:inline-block;
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:.75rem 1rem;
+  border-radius:8px;
+  font-size:1rem;
+  cursor:pointer;
+}
+.form-card .field > .primary{display:block;margin:0 auto}
+.primary:active{transform:translateY(1px)}
+.muted{color:var(--muted);font-size:.95rem;margin-top:.5rem}
+a{color:var(--accent)}
+
+@media (max-width:520px){
+  .two-up{grid-template-columns:1fr}
+  .form-card{padding:1rem}
+}
+
+/* Show invalid inputs with red border using HTML5 validity */
+input:invalid{border-color:var(--danger)}
